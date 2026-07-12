@@ -150,21 +150,22 @@ footer{text-align:center;padding:26px;color:var(--ink-soft);font-size:.8rem;font
 
 <nav aria-label="หัวข้อ">
   <div class="wrap">
-    <button class="active" data-t="strat">ยุทธศาสตร์สอบ</button>
+    <button class="active" data-t="path">🧭 เริ่มที่นี่</button>
+    <button data-t="strat">ยุทธศาสตร์สอบ</button>
     <button data-t="found">รากฐาน 6001</button>
-    <button data-t="domains">โดเมนธุรกิจอื่นๆ</button>
     <button data-t="clf">Classification</button>
     <button data-t="reg">Regression</button>
     <button data-t="clu">Clustering+RFM</button>
     <button data-t="rec">Recommendation</button>
     <button data-t="ab">A/B Testing</button>
     <button data-t="concepts">แนวคิดที่มักสับสน</button>
-    <button data-t="gloss">📚 ศัพท์เทคนิค A–Z</button>
     <button data-t="dd">Data & Dashboard</button>
+    <button data-t="domains">โดเมนธุรกิจอื่นๆ</button>
+    <button data-t="extra">หัวข้อเสริม</button>
+    <button data-t="gloss">📚 ศัพท์เทคนิค A–Z</button>
     <button data-t="bank">ข้อสอบ 32 ข้อ + เฉลย</button>
     <button data-t="quiz">Quiz</button>
     <button data-t="practice">🖊 ฝึกเขียนจริง</button>
-    <button data-t="extra">หัวข้อเสริม</button>
     <button data-t="cards">Flashcards</button>
     <button data-t="cheat">📋 Cheat Sheet</button>
   </div>
@@ -173,7 +174,7 @@ footer{text-align:center;padding:26px;color:var(--ink-soft);font-size:.8rem;font
 <main class="wrap">
 
 <!-- ============ STRATEGY ============ -->
-<section class="panel active" id="strat">
+<section class="panel" id="strat">
   <h2>ยุทธศาสตร์สอบ — รู้เกม ก่อนรู้เนื้อหา</h2>
   <p class="sub">ข้อสอบทุกชุดใช้โครงเดียวกัน: ให้บทความเคสธุรกิจจริง แล้วถามวนใน 7 แพทเทิร์น — เตรียม "โครง" ไว้ล่วงหน้า เข้าห้องสอบแค่เปลี่ยนบริบท</p>
 
@@ -237,6 +238,69 @@ footer{text-align:center;padding:26px;color:var(--ink-soft);font-size:.8rem;font
       <li>เขียนกระชับแต่ครบ ดีกว่ายาวแต่วน — ทุกย่อหน้าต้องตอบโจทย์ตรง ๆ</li>
     </ul>
   </div>
+</section>
+
+<style>
+/* learning path + bookmarks + resume */
+.card{position:relative}
+.path-progress-wrap{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.path-bar{height:14px;background:var(--paper);border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.path-bar>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--ok));border-radius:99px;transition:width .4s;width:0%}
+.path-phase{font-family:'Chakra Petch',sans-serif;font-weight:700;color:var(--blue-deep);font-size:1rem;margin:22px 0 10px;padding-left:12px;border-left:5px solid var(--hl)}
+.path-step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:9px}
+.path-step.done{background:#F2FAF6;border-color:#BFE3D0}
+.path-step.done .ps-title{text-decoration:line-through;color:var(--ink-soft)}
+.path-step input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);margin-top:3px;flex-shrink:0;cursor:pointer}
+.path-step .ps-n{font-family:var(--mono);font-size:.72rem;background:var(--blue-deep);color:var(--hl);border-radius:6px;padding:2px 8px;flex-shrink:0;margin-top:3px}
+.path-step .ps-title{font-weight:600;font-size:.94rem}
+.path-step .ps-why{font-size:.84rem;color:var(--ink-soft);margin-top:3px;line-height:1.55}
+.path-step .ps-go{margin-left:auto;flex-shrink:0;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:.78rem;background:#fff;color:var(--blue-deep);border:1.5px solid var(--blue);border-radius:8px;padding:6px 12px;cursor:pointer;margin-top:2px;white-space:nowrap}
+.path-step .ps-go:hover{background:#EFF3FC}
+/* bookmark button on cards */
+.bm-btn{position:absolute;top:10px;right:12px;background:none;border:none;font-size:1.15rem;cursor:pointer;opacity:.35;padding:4px;line-height:1}
+.bm-btn:hover{opacity:.8}
+.bm-btn.on{opacity:1;filter:drop-shadow(0 1px 2px rgba(217,168,0,.6))}
+.bm-item{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--hl);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.bm-item .bm-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bm-item .bm-title{font-weight:600;font-size:.92rem}
+.bm-item .bm-tab{font-family:var(--mono);font-size:.68rem;background:#E7EDFB;color:var(--blue-deep);border-radius:99px;padding:2px 10px}
+.bm-item textarea{width:100%;min-height:44px;border:1.5px dashed var(--line);border-radius:8px;padding:8px 10px;font-family:'Anuphan',sans-serif;font-size:.86rem;resize:vertical;background:#FFFDF4}
+.bm-item .bm-actions{display:flex;gap:8px}
+.bm-item .bm-actions button{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:.76rem;border-radius:8px;padding:5px 12px;cursor:pointer;border:1.5px solid var(--blue);background:#fff;color:var(--blue-deep)}
+.bm-item .bm-actions button.bm-del{border-color:var(--bad);color:var(--bad)}
+.bm-empty{color:var(--ink-soft);font-size:.9rem;background:var(--paper);border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center}
+/* resume bar */
+#resumeBar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:200;background:var(--blue-deep);color:#fff;border-radius:14px;padding:12px 18px;display:none;gap:12px;align-items:center;box-shadow:0 6px 24px rgba(23,35,61,.35);max-width:92vw;font-size:.88rem}
+#resumeBar.show{display:flex}
+#resumeBar b{color:var(--hl)}
+#resumeBar button{font-family:'Chakra Petch',sans-serif;font-weight:600;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:.82rem}
+#resumeBar .rb-go{background:var(--hl);color:var(--ink)}
+#resumeBar .rb-x{background:transparent;color:#C9D4EF}
+/* jump highlight */
+@keyframes bmflash{0%{box-shadow:0 0 0 4px var(--hl)}100%{box-shadow:0 0 0 0 rgba(255,224,102,0)}}
+.bm-flash{animation:bmflash 1.6s ease 2}
+@media print{#resumeBar{display:none!important}}
+</style>
+
+<!-- ============ LEARNING PATH ============ -->
+<section class="panel active" id="path">
+  <h2>🧭 เริ่มที่นี่ — เส้นทางอ่าน 18 ขั้น เรียงจากพื้นฐานสู่ห้องสอบ</h2>
+  <p class="sub">อ่านตามลำดับนี้ ทุกขั้นมีเหตุผลว่า<mark>ทำไมต้องมาก่อน</mark> · ติ๊กจบทีละขั้น ระบบจะจำให้แม้ปิดเว็บ · เจออะไรสงสัยระหว่างอ่าน กด 🔖 มุมขวาบนของการ์ดนั้นเพื่อคั่นไว้ แล้วกลับมาดูรายการที่คั่นด้านล่างของหน้านี้</p>
+
+  <div class="path-progress-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <b style="font-family:'Chakra Petch',sans-serif;color:var(--blue-deep)">ความคืบหน้า: <span id="pathPct">0%</span> (<span id="pathCount">0/18</span>)</b>
+      <button class="btn" id="pathResume">▶ อ่านต่อจากขั้นที่ค้าง</button>
+    </div>
+    <div class="path-bar"><div id="pathBarFill"></div></div>
+    <p class="note" style="margin:0">เคล็ดลับ: หนึ่งวันเอาแค่ 2–3 ขั้นพอ — ขั้นที่ 4, 5, 9 หนักจริง อย่ายัดวันเดียว</p>
+  </div>
+
+  <div id="pathList"></div>
+
+  <h2 style="margin-top:36px">🔖 ที่คั่นของฉัน — จุดที่สงสัย/อยากกลับมาอ่านซ้ำ</h2>
+  <p class="sub">กด 🔖 บนการ์ดไหนก็ได้ทั่วทั้งเว็บ มันจะมาโผล่ที่นี่ · จดโน้ตได้ว่าสงสัยอะไร ไปหาข้อมูลเพิ่มแล้ว "กระโดดกลับ" ไปที่การ์ดเดิมได้ทันที</p>
+  <div id="bmList"></div>
 </section>
 
 <!-- ============ FOUNDATION ============ -->
@@ -2494,6 +2558,158 @@ function renderGL(){
 document.getElementById('glSearch').addEventListener('input',renderGL);
 renderGL();
 
+// ================= SAFE STORAGE (works hosted/local; degrades in restricted previews) =================
+const store={
+  _mem:{},
+  get(k,fb){try{const v=localStorage.getItem('madt_'+k);return v===null?fb:JSON.parse(v);}catch(e){return (k in this._mem)?this._mem[k]:fb;}},
+  set(k,v){try{localStorage.setItem('madt_'+k,JSON.stringify(v));}catch(e){this._mem[k]=v;}}
+};
+const TAB_LABELS={};document.querySelectorAll('nav button').forEach(b=>TAB_LABELS[b.dataset.t]=b.textContent);
+function currentTab(){const b=document.querySelector('nav button.active');return b?b.dataset.t:'path';}
+function gotoTab(id,afterFn){
+  const b=document.querySelector('nav button[data-t="'+id+'"]');
+  if(b){b.click();if(afterFn)setTimeout(afterFn,120);}
+}
+// remember last position (tab + scroll)
+let _scrollT=null;
+window.addEventListener('scroll',()=>{clearTimeout(_scrollT);_scrollT=setTimeout(()=>{store.set('lastPos',{tab:currentTab(),y:window.scrollY});},400);});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>store.set('lastPos',{tab:b.dataset.t,y:0})));
+
+// ================= LEARNING PATH =================
+const PATH=[
+{n:1,ph:'เฟส 1 · ปูพื้นก่อนทุกอย่าง',t:'ยุทธศาสตร์สอบ — อ่านทั้งแท็บ',why:'รู้เกมก่อนลงสนาม: 7 แพทเทิร์นคำถาม + โครงคำตอบ 7 ส่วน + ML Process 7 ขั้น — ทุกแท็บหลังจากนี้คือการเติมเนื้อให้ 3 โครงนี้ ถ้าข้ามขั้นนี้จะอ่านที่เหลือแบบไม่รู้ว่าอ่านไปทำไม',tab:'strat'},
+{n:2,ph:'เฟส 1 · ปูพื้นก่อนทุกอย่าง',t:'รากฐาน 6001 — ภาษากลางของทุกเทคนิค',why:'Pyramid 4 ระดับ (ไว้ไล่ระดับ use case), Revenue equation (ไว้แตกปัญหาธุรกิจ), Flowchart 2 คำถาม: มี Y ไหม? → Y ชนิดไหน? — flowchart นี้คือเครื่องมือเลือกเทคนิคที่ใช้ซ้ำทุกขั้นถัดไป',tab:'found'},
+{n:3,ph:'เฟส 1 · ปูพื้นก่อนทุกอย่าง',t:'ประเภทข้อมูล 4 แบบ (อ่านเฉพาะการ์ดแรกของแท็บ "แนวคิดที่มักสับสน")',why:'Nominal/Ordinal/Interval/Ratio คือรากของการเลือก test ทั้งหมด — รู้ก่อนตอนนี้ พอถึงขั้น 9 (A/B) ตารางเลือก test จะ "เข้าใจ" ไม่ใช่ "ท่องจำ" · การ์ดที่เหลือของแท็บนี้ยังไม่ต้องอ่าน',tab:'concepts'},
+{n:4,ph:'เฟส 2 · Supervised — โลกที่มีเฉลย (มี Y)',t:'Classification ชั้น 1–2: Confusion Matrix + Threshold',why:'ภาษากลางของการวัดผลทุกโมเดล — ดู FIG 27 (ทิศอ่านตาราง) กับ FIG 28 (สองโค้งซ้อน) แล้วเลื่อน slider ให้เห็นกับตาว่า Precision/Recall แลกกันจริง — แนวคิด FN/FP cost ที่เจอทุกข้อสอบเกิดตรงนี้',tab:'clf'},
+{n:5,ph:'เฟส 2 · Supervised — โลกที่มีเฉลย (มี Y)',t:'Classification ชั้น 3–7 + ฝึกเครื่องคำนวณ CM',why:'ROC/AUC สรุปคุณภาพข้ามทุก threshold (ต่อจากขั้น 4 ตรงๆ), เลือก algorithm, overfitting (FIG 14 — เหตุผลที่ต้องมี train/test), gain chart — ปิดท้ายด้วยคำนวณ Confusion Matrix มือเปล่า 2 โจทย์ในเครื่องคำนวณ',tab:'clf'},
+{n:6,ph:'เฟส 2 · Supervised — โลกที่มีเฉลย (มี Y)',t:'Regression ทั้งแท็บ',why:'Y เปลี่ยนจากหมวดหมู่ → ตัวเลข ทำให้ metric เปลี่ยนตระกูลเป็น MAE/RMSE/R² — อ่านต่อจาก Classification ทันทีเพื่อเห็น contrast ว่าทำไมใช้ Confusion Matrix กับงานนี้ไม่ได้ (กับดักอันดับ 1 ของข้อ ETA)',tab:'reg'},
+{n:7,ph:'เฟส 3 · Unsupervised — โลกที่ไม่มีเฉลย',t:'Clustering + RFM',why:'ครั้งแรกที่ไม่มี Y ให้เรียน: K-Means 4 ขั้น → เลือก K ด้วย Elbow (เล่น slider) + Silhouette → ตั้งชื่อกลุ่ม+action · ก่อนเริ่ม แวะดู FIG 20 (ระยะ/ความคล้าย 3 แบบ) ในแท็บศัพท์ 1 นาที เพราะ K-Means ยืนอยู่บน Euclidean distance',tab:'clu'},
+{n:8,ph:'เฟส 3 · Unsupervised — โลกที่ไม่มีเฉลย',t:'Recommendation + ฝึกเครื่องคำนวณ S/C/L',why:'Apriori (Support/Confidence/Lift — คำนวณเองในเครื่องคำนวณ) → CF → Matrix Factorization (FIG 24) · สังเกต: "ความคล้ายระหว่างคน/สินค้า" คือแนวคิดเดียวกับขั้น 7 แค่เปลี่ยนมุมใช้',tab:'rec'},
+{n:9,ph:'เฟส 4 · พิสูจน์ผล + ประกอบร่าง',t:'A/B Testing ทั้งแท็บ',why:'ต้องมาหลังรู้จักโมเดลทั้งหมด เพราะนี่คือเครื่องพิสูจน์มูลค่าของทุกโมเดลข้างบน: 5 ขั้น + FIG 29 (flow ที่วาดลงกระดาษคำตอบได้) + Type I/II (โครงเดียวกับ FN/FP จากขั้น 4!) + FIG 30 (α–β) + FIG 31 (ไส้ใน Chi-square/ANOVA — ใช้ความรู้ประเภทข้อมูลจากขั้น 3)',tab:'ab'},
+{n:10,ph:'เฟส 4 · พิสูจน์ผล + ประกอบร่าง',t:'แนวคิดที่มักสับสน — การ์ดที่เหลือ',why:'Correlation ≠ Causation (FIG 34) + ตารางสรุป 5 คู่ — มาอ่านตอนนี้เพราะทุกคู่อ้างถึงของที่เพิ่งเรียนจบ (Type I/II, overfitting, Precision/Recall) จะอ่านแล้ว "คลิก" ทันที',tab:'concepts'},
+{n:11,ph:'เฟส 4 · พิสูจน์ผล + ประกอบร่าง',t:'Data & Dashboard',why:'ประกอบทุกโมเดลเข้าเป็นระบบ: Data Layout (วาดตารางจริง — unit of analysis, Y, X มาจากทุกขั้นก่อนหน้า) + Customer Single View FIG 32 + Dashboard 5 องค์ประกอบ · สองแพทเทิร์นนี้รวมกัน ~25% ของข้อสอบ',tab:'dd'},
+{n:12,ph:'เฟส 5 · ขยายคลังแสง',t:'โดเมนธุรกิจอื่นๆ',why:'กันเหนียวเคสที่ไม่ใช่ customer analytics: 8 Common Business Problems = แผนที่ฉุกเฉิน + Reorder Point (FIG 13) + ROTA — อ่านเร็วได้ เพราะโครง ML ทุกอย่างเหมือนเดิม เปลี่ยนแค่บริบท',tab:'domains'},
+{n:13,ph:'เฟส 5 · ขยายคลังแสง',t:'หัวข้อเสริม',why:'Time series (FIG 19 decomposition → เหตุผลเลือก Winters/SES, FIG 33 ค่า α) + Optimization 3 ส่วนประกอบ + NLP/Causal/Network อย่างละการ์ด — Grab ข้อ 4–6 เรียกใช้ตรงๆ',tab:'extra'},
+{n:14,ph:'เฟส 6 · โหมดสอบ',t:'Pattern Map + เฉลยชุด SCG (อ่านแบบ active)',why:'เปิดแท็บข้อสอบ ดู Pattern Map ก่อน: 32 ข้อ = 7 โครง แล้วอ่านเฉลย SCG แบบนี้: อ่านโจทย์ → ปิดตา ร่างโครงเองในหัว/กระดาษ 2 นาที → ค่อยเปิดเฉลยเทียบ — ห้ามอ่านเฉลยเปล่าๆ เด็ดขาด',tab:'bank'},
+{n:15,ph:'เฟส 6 · โหมดสอบ',t:'เฉลยอีก 5 ชุด (รวม Mock โรงพยาบาล)',why:'อ่านแบบจับผิดตัวเอง: ข้อไหนร่างโครงไม่ออกภายใน 2 นาที = จุดอ่อนจริง กด 🔖 คั่นไว้เลย · สังเกตข้อแฝด: Sephora Q3 = อสังหาฯ Q4 = Mock Q4',tab:'bank'},
+{n:16,ph:'เฟส 6 · โหมดสอบ',t:'Quiz — เกณฑ์ผ่าน ≥8/10',why:'ด่านเช็คความพร้อมก่อนลงสนามฝึกเขียน — ข้อที่พลาดจะบอกเลยว่าต้องกลับไปแท็บไหน',tab:'quiz'},
+{n:17,ph:'เฟส 6 · โหมดสอบ',t:'ฝึกเขียนจริง ≥4 ข้อ (คนละแพทเทิร์น)',why:'ของจริงที่ตัดสินทุกอย่าง: จับเวลา 25 นาที เขียนลงกระดาษ ให้คะแนน Rubric — เป้าหมาย ≥21/24 อย่างน้อย 2 ข้อ ก่อนวันสอบ',tab:'practice'},
+{n:18,ph:'เฟส 6 · โหมดสอบ',t:'Flashcards จน 100% + พิมพ์ Cheat Sheet',why:'วนการ์ดด้วยปุ่ม จำได้/ยังไม่แม่น จน progress เต็ม แล้วพิมพ์ Cheat Sheet ไว้กวาดตารอบสุดท้ายคืนก่อนสอบ',tab:'cards'}
+];
+function renderPath(){
+  const done=new Set(store.get('pathDone',[]));
+  const list=document.getElementById('pathList');
+  let h='',lastPh='';
+  PATH.forEach(s=>{
+    if(s.ph!==lastPh){h+='<div class="path-phase">'+s.ph+'</div>';lastPh=s.ph;}
+    const d=done.has(s.n);
+    h+='<div class="path-step'+(d?' done':'')+'" data-step="'+s.n+'">'
+      +'<input type="checkbox" '+(d?'checked':'')+' aria-label="ขั้น '+s.n+'">'
+      +'<span class="ps-n">'+String(s.n).padStart(2,'0')+'</span>'
+      +'<div style="flex:1"><div class="ps-title">'+s.t+'</div><div class="ps-why">'+s.why+'</div></div>'
+      +'<button class="ps-go" data-tab="'+s.tab+'">ไปอ่าน →</button></div>';
+  });
+  list.innerHTML=h;
+  list.querySelectorAll('.path-step input').forEach(cb=>{
+    cb.addEventListener('change',()=>{
+      const n=+cb.closest('.path-step').dataset.step;
+      const cur=new Set(store.get('pathDone',[]));
+      cb.checked?cur.add(n):cur.delete(n);
+      store.set('pathDone',[...cur]);
+      cb.closest('.path-step').classList.toggle('done',cb.checked);
+      updatePathBar();
+    });
+  });
+  list.querySelectorAll('.ps-go').forEach(b=>b.addEventListener('click',()=>gotoTab(b.dataset.tab)));
+  updatePathBar();
+}
+function updatePathBar(){
+  const done=store.get('pathDone',[]).length;
+  const pct=Math.round(done/PATH.length*100);
+  document.getElementById('pathBarFill').style.width=pct+'%';
+  document.getElementById('pathPct').textContent=pct+'%';
+  document.getElementById('pathCount').textContent=done+'/'+PATH.length;
+}
+document.getElementById('pathResume').addEventListener('click',()=>{
+  const done=new Set(store.get('pathDone',[]));
+  const next=PATH.find(s=>!done.has(s.n));
+  if(!next){alert('อ่านครบทั้ง 18 ขั้นแล้ว! ไปฝึกเขียนซ้ำหรือวน Flashcards ต่อได้เลย');return;}
+  gotoTab(next.tab);
+});
+renderPath();
+
+// ================= BOOKMARKS =================
+(function initBookmarks(){
+  // assign stable ids to every content card
+  document.querySelectorAll('section.panel').forEach(sec=>{
+    if(sec.id==='path')return;
+    sec.querySelectorAll(':scope > .card, :scope .card').forEach((c,i)=>{
+      if(!c.id)c.id='card-'+sec.id+'-'+i;
+      const btn=document.createElement('button');
+      btn.className='bm-btn';btn.textContent='🔖';btn.title='คั่นการ์ดนี้ไว้ (ไปโผล่ที่แท็บ 🧭 เริ่มที่นี่)';
+      btn.addEventListener('click',e=>{e.stopPropagation();toggleBm(c,sec.id,btn);});
+      c.appendChild(btn);
+    });
+  });
+  refreshBmButtons();
+})();
+function getBms(){return store.get('bookmarks',[]);}
+function cardTitle(c){const h=c.querySelector('h3');return h?h.textContent.trim():(c.textContent.trim().slice(0,50)+'…');}
+function toggleBm(card,tabId,btn){
+  let bms=getBms();
+  const ix=bms.findIndex(b=>b.id===card.id);
+  if(ix>=0){bms.splice(ix,1);}
+  else{bms.push({id:card.id,tab:tabId,title:cardTitle(card),note:''});}
+  store.set('bookmarks',bms);
+  refreshBmButtons();renderBmList();
+}
+function refreshBmButtons(){
+  const ids=new Set(getBms().map(b=>b.id));
+  document.querySelectorAll('.bm-btn').forEach(b=>{
+    b.classList.toggle('on',ids.has(b.parentElement.id));
+  });
+}
+function renderBmList(){
+  const wrap=document.getElementById('bmList');
+  const bms=getBms();
+  if(!bms.length){wrap.innerHTML='<div class="bm-empty">ยังไม่มีที่คั่น — เวลาอ่านเจอการ์ดที่สงสัย กด 🔖 มุมขวาบนของการ์ดนั้น แล้วมันจะมารออยู่ตรงนี้พร้อมช่องจดโน้ต</div>';return;}
+  wrap.innerHTML=bms.map((b,i)=>'<div class="bm-item">'
+    +'<div class="bm-head"><span class="bm-title">'+b.title+'</span><span class="bm-tab">'+(TAB_LABELS[b.tab]||b.tab)+'</span></div>'
+    +'<textarea data-i="'+i+'" placeholder="จดไว้: สงสัยอะไร / ไปหาข้อมูลอะไรมาเพิ่ม...">'+(b.note||'')+'</textarea>'
+    +'<div class="bm-actions"><button class="bm-go" data-id="'+b.id+'" data-tab="'+b.tab+'">↪ กระโดดไปการ์ดนี้</button><button class="bm-del" data-i="'+i+'">✕ เอาที่คั่นออก</button></div>'
+    +'</div>').join('');
+  wrap.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>{
+    const bms=getBms();bms[+t.dataset.i].note=t.value;store.set('bookmarks',bms);
+  }));
+  wrap.querySelectorAll('.bm-go').forEach(btn=>btn.addEventListener('click',()=>{
+    gotoTab(btn.dataset.tab,()=>{
+      const el=document.getElementById(btn.dataset.id);
+      if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('bm-flash');void el.offsetWidth;el.classList.add('bm-flash');}
+    });
+  }));
+  wrap.querySelectorAll('.bm-del').forEach(btn=>btn.addEventListener('click',()=>{
+    const bms=getBms();bms.splice(+btn.dataset.i,1);store.set('bookmarks',bms);
+    refreshBmButtons();renderBmList();
+  }));
+}
+renderBmList();
+
+// ================= RESUME WHERE YOU LEFT OFF =================
+(function initResume(){
+  const pos=store.get('lastPos',null);
+  if(!pos||!pos.tab||!TAB_LABELS[pos.tab])return;
+  if(pos.tab==='path'&&(!pos.y||pos.y<80))return;
+  const bar=document.createElement('div');bar.id='resumeBar';
+  bar.innerHTML='ครั้งก่อนอ่านค้างที่ <b>'+TAB_LABELS[pos.tab]+'</b><button class="rb-go">อ่านต่อ ▶</button><button class="rb-x">✕</button>';
+  document.body.appendChild(bar);
+  requestAnimationFrame(()=>bar.classList.add('show'));
+  bar.querySelector('.rb-go').addEventListener('click',()=>{
+    gotoTab(pos.tab,()=>window.scrollTo({top:pos.y||0,behavior:'smooth'}));
+    bar.classList.remove('show');setTimeout(()=>bar.remove(),300);
+  });
+  bar.querySelector('.rb-x').addEventListener('click',()=>{bar.classList.remove('show');setTimeout(()=>bar.remove(),300);});
+})();
+
 // ================= PRACTICE MODE =================
 const prFilter=document.getElementById('prFilter');
 SETS.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.name;prFilter.appendChild(o);});
@@ -2605,7 +2821,7 @@ const CARDS=[
  {f:'Time Series Decomposition แยกข้อมูลเป็นอะไรบ้าง สูตรคือ?',b:'<b>Y = Trend × Seasonal × Cyclical × Irregular</b><br>ต้องรู้ pattern ก่อนเลือกวิธี: มี trend+season → Winters, ไม่มีเลย → SES'}
 ];
 function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let masteredSet=new Set();
+let masteredSet=new Set(store.get('fcMastered',[]));
 let fcQueue=shuffleArr(CARDS.map((_,i)=>i));
 let pos=0;
 const fcCard=document.getElementById('fcCard');
@@ -2644,17 +2860,17 @@ document.getElementById('fcPrev').addEventListener('click',()=>{pos=Math.max(pos
 document.getElementById('fcShuf').addEventListener('click',()=>{fcQueue=shuffleArr(CARDS.map((_,i)=>i));pos=0;showCard();});
 document.getElementById('fcWeak').addEventListener('click',()=>{
   const idx=fcQueue[pos];if(idx===undefined)return;
-  masteredSet.delete(idx);
+  masteredSet.delete(idx);store.set('fcMastered',[...masteredSet]);
   fcQueue.splice(Math.min(pos+3,fcQueue.length),0,idx);
   pos++;showCard();
 });
 document.getElementById('fcGot').addEventListener('click',()=>{
   const idx=fcQueue[pos];if(idx===undefined)return;
-  masteredSet.add(idx);
+  masteredSet.add(idx);store.set('fcMastered',[...masteredSet]);
   pos++;showCard();
 });
 document.getElementById('fcResetProg').addEventListener('click',()=>{
-  masteredSet=new Set();fcQueue=shuffleArr(CARDS.map((_,i)=>i));pos=0;showCard();
+  masteredSet=new Set();store.set('fcMastered',[]);fcQueue=shuffleArr(CARDS.map((_,i)=>i));pos=0;showCard();
 });
 showCard();
 </script>
